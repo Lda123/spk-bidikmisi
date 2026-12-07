@@ -3,7 +3,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
     AuthController, DashboardController, AlternatifController,
     KriteriaController, SubKriteriaController, AhpController,
-    SawController, TopsisController, HasilController
+    SawController, TopsisController, HasilController, LaporanController
 };
 
 Route::redirect('/', '/dashboard');
@@ -36,4 +36,5 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/hasil',            [HasilController::class, 'index'])->name('hasil.index');
     Route::get('/hasil/bandingkan', [HasilController::class, 'bandingkan'])->name('hasil.bandingkan');
+    Route::get('/hasil/export/{metode}', [LaporanController::class, 'exportPdf'])->name('hasil.export');
 });
